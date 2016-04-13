@@ -85,9 +85,13 @@ Habiendo creado el mundo podemos crear un objeto y agregarlo al mundo, el resto 
 
 ## Visualizar la simulación
 
-Box2D permite inspeccionar lo que sucede durante la simulación, para ello hay que especificar la escala con la que se dibujan los objetos (normalmente es 30 m) y hacer referencia al Canvas en el HTML.
+Box2D permite inspeccionar lo que sucede durante la simulación, para ello hay que especificar la escala con la que se dibujan los objetos (normalmente es 30m) y hacer referencia al Canvas de HTML5.
+
+Código HTML
 
     <canvas id="c" width="640" height="480" style="border: 1px solid black"></canvas>
+
+Código JavaScript
 
     //setup debug draw
     var debugDraw = new b2DebugDraw();
