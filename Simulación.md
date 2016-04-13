@@ -26,3 +26,12 @@ Cualquier otra técnica como por ejemplo crear un ciclo con `setInterval `or `se
     })();
     // place the rAF *before* the render() to assure as close to
     // 60fps with the setTimeout fallback.
+
+## El mundo
+
+En Box2d se debe definir un vector de gravedad y una variable de tipo booleano para indicar si los objetos en reposo deben  puestos en modo sleep. No es necesario indicar cuales son las dimensiones del mundo.
+
+    world = new b2World(
+      new b2Vec2(0, 10)    //gravity
+      , true               //allow sleep
+    );
