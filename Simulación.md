@@ -82,3 +82,19 @@ Habiendo creado el mundo podemos crear un objeto y agregarlo al mundo, el resto 
     bodyDef.position.x = Math.random() * 25;
     bodyDef.position.y = Math.random() * 10;
     world.CreateBody(bodyDef).CreateFixture(fixDef);
+
+## Visualizar la simulación
+
+Box2D permite inspeccionar lo que sucede durante la simulación, para ello hay que especificar la escala con la que se dibujan los objetos (normalmente es 30 m) y hacer referencia al Canvas en el HTML.
+
+    <canvas id="c" width="640" height="480" style="border: 1px solid black"></canvas>
+
+    //setup debug draw
+    var debugDraw = new b2DebugDraw();
+    debugDraw.SetSprite(document.getElementById("c").getContext("2d")); //provide a reference to the HTML5 Canvas.
+    debugDraw.SetDrawScale(SCALE);
+    debugDraw.SetFillAlpha(0.3); //specify the scale into the graphics canvas
+    debugDraw.SetLineThickness(1.0);
+    debugDraw.SetFlags(b2DebugDraw.e_shapeBit | b2DebugDraw.e_jointBit);
+    
+    world.SetDebugDraw(debugDraw);
