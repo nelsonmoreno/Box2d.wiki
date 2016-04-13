@@ -1,5 +1,3 @@
-## Introducción
-
 Este artículo, pretende explorar la implementación del motor de física box2d para construir varios modelos de física. 
 
 ## ¿Qué es un motor de física?
