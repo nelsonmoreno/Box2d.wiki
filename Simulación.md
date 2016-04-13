@@ -71,14 +71,14 @@ Habiendo definido el suelo este puede ser adherido al mundo:
 
 Habiendo creado el mundo podemos crear un objeto y agregarlo al mundo, el resto lo hace la gravedad!!
 
-       //create object as box 
-       bodyDef.type = b2Body.b2_dynamicBody;
-       fixDef.shape = new b2PolygonShape;
-       fixDef.shape.SetAsBox(
-             Math.random() + 0.1 //half width
-             ,  Math.random() + 0.1 //half height
-           );
-      //at this point 
-      bodyDef.position.x = Math.random() * 25;
-      bodyDef.position.y = Math.random() * 10;
-      world.CreateBody(bodyDef).CreateFixture(fixDef);
+    //create object as box 
+    bodyDef.type = b2Body.b2_dynamicBody;
+    fixDef.shape = new b2PolygonShape;
+    fixDef.shape.SetAsBox(
+          Math.random() + 0.1 //half width
+          ,  Math.random() + 0.1 //half height
+        );
+    //at this point 
+    bodyDef.position.x = Math.random() * 25;
+    bodyDef.position.y = Math.random() * 10;
+    world.CreateBody(bodyDef).CreateFixture(fixDef);
