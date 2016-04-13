@@ -1,5 +1,3 @@
-## Simulación
-
 Box2d puede simular objetos rígidos cóncavos y/o convexos de tamaños que van desde 0.1 metros a 10 metros. Los objetos pueden interactuar con fuerzas como la gravedad, el impulso, la fricción, el rebote y la elasticidad. La fricción tal como la gravedad pueden ser diferentes para cada objeto y en el caso de la gravedad esta necesariamente es hacia abajo.
 
 ## requestAnimationFrame (rAF)
