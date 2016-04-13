@@ -40,14 +40,14 @@ En Box2d se debe definir un vector de gravedad y una variable de tipo booleano p
 
 Box2d no proporsiona un suelo por omisión por lo que hay que definirlo, sin embargo esto es algo muy simple ya que su comportamiento es igual al de cualquier otro objeto estatico dentro del mundo y solo se requiere establecer 3 propiedades para crearlo:
 
-1. La cosa: define los atributos del objeto tales como densidad, fricción y elasticidad. 
+**La cosa**: define los atributos del objeto tales como densidad, fricción y elasticidad. 
 
     var fixDef = new b2FixtureDef;
     fixDef.density = 1.0;
     fixDef.friction = 0.5;
     fixDef.restitution = 0.2;
 
-2. El cuerpo: define donde esta ubicado el objeto y si es estático o dinámico (reacciona en un evento con otros objetos).
+**El cuerpo**: define donde esta ubicado el objeto y si es estático o dinámico (reacciona en un evento con otros objetos).
 
     var bodyDef = new b2BodyDef;
     bodyDef.type = b2Body.b2_staticBody;
@@ -56,13 +56,29 @@ Box2d no proporsiona un suelo por omisión por lo que hay que definirlo, sin emb
     bodyDef.position.x = CANVAS_WIDTH / 2 / SCALE;
     bodyDef.position.y = CANVAS_HEIGHT / SCALE;
 
-3. La forma: define el tipo de objeto referente a la geometría (circulo, cuadrado...).
+**La forma**: define el tipo de objeto referente a la geometría (circulo, cuadrado...).
 
     fixDef.shape = new b2PolygonShape;
-       
+    
     // half width, half height.
     fixDef.shape.SetAsBox((600 / SCALE) / 2, (10/SCALE) / 2);  
 
 Habiendo definido el suelo este puede ser adherido al mundo:
 
     world.CreateBody(bodyDef).CreateFixture(fixDef);
+
+## Un objeto que cae
+
+Habiendo creado el mundo podemos crear un objeto y agregarlo al mundo, el resto lo hace la gravedad!!
+
+       //create object as box 
+       bodyDef.type = b2Body.b2_dynamicBody;
+       fixDef.shape = new b2PolygonShape;
+       fixDef.shape.SetAsBox(
+             Math.random() + 0.1 //half width
+             ,  Math.random() + 0.1 //half height
+           );
+      //at this point 
+      bodyDef.position.x = Math.random() * 25;
+      bodyDef.position.y = Math.random() * 10;
+      world.CreateBody(bodyDef).CreateFixture(fixDef);
