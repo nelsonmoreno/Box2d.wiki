@@ -91,7 +91,7 @@ Box2D permite inspeccionar lo que sucede durante la simulación, para ello hay q
 
     //setup debug draw
     var debugDraw = new b2DebugDraw();
-    debugDraw.SetSprite(document.getElementById("c").getContext("2d")); //provide a reference to the HTML5 Canvas.
+    debugDraw.SetSprite(document.getElementById("c").getContext("2d")); //canvas reference
     debugDraw.SetDrawScale(SCALE);
     debugDraw.SetFillAlpha(0.3); //specify the scale into the graphics canvas
     debugDraw.SetLineThickness(1.0);
