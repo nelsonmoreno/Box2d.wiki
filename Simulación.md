@@ -105,10 +105,24 @@ Código JavaScript
 
 ## Ejecutar la simulación
 
-Para ejecutar la simulación se requiere configurar tres fases: la frecuencia de repetición de las imagenes (Frame Rate), el impulso necesario que requiere un objeto para moverse (velocity iteration count) y por último la fase de posicionamiento (position) que ajusta las posiciones para prevenir solapamientos o desprendimientos de objetos que están adheridos. Tenga en cuenta que todas estas son una relación entre rendimiento y precisión.
+Para ejecutar la simulación se requiere configurar tres fases: la frecuencia de repetición de las imagenes (Frame Rate), el impulso necesario que requiere un objeto para moverse (velocity iteration) y por último la fase de posicionamiento (position iterations) que ajusta las posiciones para prevenir solapamientos o desprendimientos de objetos que están adheridos. Tenga en cuenta que todas estas son una relación entre rendimiento y precisión.
 
     world.Step(
         1 / 60      //frame-rate
         ,  10       //velocity iterations
         ,  10       //position iterations
     );
+
+Solo nos queda poner todo junto dentro del loop de animación usando el API rAF.
+
+    function update() {
+       world.Step(
+             1 / 60   //frame-rate
+             ,  10    //velocity iterations
+             ,  10   //position iterations
+       );
+       world.DrawDebugData();
+       world.ClearForces();
+     
+       requestAnimFrame(update);
+    }; // update()
