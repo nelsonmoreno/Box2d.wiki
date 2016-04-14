@@ -102,3 +102,13 @@ Código JavaScript
     debugDraw.SetFlags(b2DebugDraw.e_shapeBit | b2DebugDraw.e_jointBit);
     
     world.SetDebugDraw(debugDraw);
+
+## Ejecutar la simulación
+
+Para ejecutar la simulación se requiere configurar tres fases: la frecuencia de repetición de las imagenes (Frame Rate), el impulso necesario que requiere un objeto para moverse (velocity iteration count), es una relación entre rendimiento y precisión  y por último la fase de posicionamiento (position) que ajusta las posiciones para prevenir solapamientos o desprendimientos de objetos que están adheridos, esta también es una relación entre rendimiento y precisión.
+
+    world.Step(
+        1 / 60      //frame-rate
+        ,  10       //velocity iterations
+        ,  10       //position iterations
+    );
