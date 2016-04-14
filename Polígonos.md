@@ -1,6 +1,8 @@
 Box2d soporta la creación de círculos, rectángulos y cuadrados, así como polígonos más complejos. 
 
-Para crear un circulo debemos definir el radio: 
+**Circulo**
+
+Para crear un circulo debemos definir ademas el radio del objeto: 
 
     this.fixDef = new b2FixtureDef;
     this.fixDef.density = 1.0;
@@ -15,7 +17,9 @@ Para crear un circulo debemos definir el radio:
     this.bodyDef.position.y = y;
     this.world.CreateBody(this.bodyDef).CreateFixture(this.fixDef);
 
-y para un rectángulo la altura y el ancho:
+**Cuadrado**
+
+Para crear un rectángulo debemos definir ademas la altura y el ancho del objeto:
 
     this.fixDef = new b2FixtureDef;
     this.fixDef.density = 1.0;
@@ -31,4 +35,34 @@ y para un rectángulo la altura y el ancho:
     this.bodyDef.position.y = y;
     this.world.CreateBody(this.bodyDef).CreateFixture(this.fixDef);
 
-Los polígonos deben ser convexos, no deben tener más de ocho vértices, y los vértices deben ser definidos en sentido de las manecillas del reloj.
+**Polígono**
+
+Según la definición de Box2d del poligono "Polygon shapes are solid convex polygons. A polygon is convex when all line segments connecting two points in the interior do not cross any edge of the polygon. Polygons are solid and never hollow. 
+A polygon must have 3 or more vertices. You must create polygons with a counter clockwise winding (CCW)"
+
+Los polígonos deben ser convexos, no deben tener menos de 3 y no más de ocho vértices, ademas los vértices deben ser definidos en sentido de las manecillas del reloj.
+
+    this.fixDef.density = 1.0;
+    this.fixDef.friction = 0.5;
+    this.fixDef.restitution = 0.2;
+
+    this.bodyDef = new b2BodyDef;
+    this.bodyDef.type = b2Body.b2_dynamicBody;
+    this.fixDef.shape = new b2PolygonShape;
+
+    // entity.points == [{x: 0, y: 0}, {x: 1, y: 0}, {x: 0, y:2}]
+    var points = [];
+
+    for (var i = 0; i < entity.points.length; i++) {
+        var vec = new b2Vec2();
+        vec.Set(entity.points[i].x, entity.points[i].y);
+        points[i] = vec;
+    }
+
+    this.fixDef.shape.SetAsArray(points, points.length);
+
+    this.bodyDef.position.x = x;
+    this.bodyDef.position.y = y;
+    this.world.CreateBody(this.bodyDef).CreateFixture(this.fixDef);
+
+Hay que tener muy presente que en Box2d la posición del un circulo o de un cuadrado es el centro, sin embargo en un polígono esto no se cumple en muchos casos, lo mismo sucede con el centro de masa.  
