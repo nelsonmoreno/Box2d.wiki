@@ -37,8 +37,7 @@ Para crear un rectángulo debemos definir ademas la altura y el ancho del objeto
 
 **Polígono**
 
-Según la definición de Box2d del poligono "_Polygon shapes are solid convex polygons. A polygon is convex when all line segments connecting two points in the interior do not cross any edge of the polygon. Polygons are solid and never hollow. _
-_A polygon must have 3 or more vertices. You must create polygons with a counter clockwise winding (CCW)_"
+Según la definición de Box2d del poligono "_Polygon shapes are solid convex polygons. A polygon is convex when all line segments connecting two points in the interior do not cross any edge of the polygon. Polygons are solid and never hollow. A polygon must have 3 or more vertices. You must create polygons with a counter clockwise winding (CCW)_"
 
 Los polígonos deben ser convexos, no deben tener menos de 3 y no más de ocho vértices, ademas los vértices deben ser definidos en sentido de las manecillas del reloj.
 
