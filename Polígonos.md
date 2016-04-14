@@ -65,4 +65,4 @@ Los polígonos deben ser convexos, no deben tener menos de 3 y no más de ocho v
     this.bodyDef.position.y = y;
     this.world.CreateBody(this.bodyDef).CreateFixture(this.fixDef);
 
-Hay que tener muy presente que en Box2d la posición del un circulo o de un cuadrado es el centro, sin embargo en un polígono esto no se cumple en muchos casos, lo mismo sucede con el centro de masa.  
+Hay que tener muy presente que en Box2d la posición de un circulo o de un cuadrado es siempre el centro, sin embargo si el objeto es un polígono dicha afirmación no se cumple en muchos casos, lo mismo sucede con el centro de masa.  
