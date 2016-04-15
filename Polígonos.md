@@ -64,4 +64,30 @@ Los polígonos deben ser convexos, no deben tener menos de 3 y no más de ocho v
     this.bodyDef.position.y = y;
     this.world.CreateBody(this.bodyDef).CreateFixture(this.fixDef);
 
-Hay que tener muy presente que en Box2d la posición de un circulo o de un cuadrado es siempre el centro, sin embargo si el objeto es un polígono dicha afirmación no se cumple en muchos casos, lo mismo sucede con el centro de masa.  
+Hay que tener muy presente que en Box2d la posición de un circulo o de un cuadrado es siempre el centro, sin embargo si el objeto es un polígono dicha afirmación no se cumple en muchos casos, lo mismo sucede con el centro de masa.
+
+En Box2d un cuerpo (body) puede tener varias formas, es decir que podemos anexar un polígono a otro y de esta manera construir objetos mas complejos y de hecho cóncavos. 
+
+    this.fixDef.density = 1.0;
+    this.fixDef.friction = 0.5;
+    this.fixDef.restitution = 0.2;
+
+    this.bodyDef = new b2BodyDef;
+    this.bodyDef.type = b2Body.b2_dynamicBody;
+    this.fixDef.shape = new b2PolygonShape;
+
+    // entity.polys ==  [[{x: -1, y: -1}, {x: 1, y: -1}, {x: 1, y: 1}, {x: -1, y: 1}], // box
+                          [{x: 1, y: -1.5}, {x: 2, y: 0}, {x: 1, y: 1.5}]  // arrow]
+    
+    for (var j = 0; j < entity.polys.length; j++) {
+        var points = entity.polys[j];
+        var vecs = [];
+        for (var i = 0; i < points.length; i++) {
+            var vec = new b2Vec2();
+            vec.Set(points[i].x, points[i].y);
+            vecs[i] = vec;
+        }
+        this.fixDef.shape = new b2PolygonShape;
+        this.fixDef.shape.SetAsArray(vecs, vecs.length);
+        body.CreateFixture(this.fixDef);
+    }
