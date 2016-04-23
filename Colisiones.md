@@ -7,5 +7,5 @@ El tipo b2ContactListener del API Box2d provee 4 funciones callBack para notific
 
 * `BeginContact`: este evento es lanzado cuando dos objetos entran en contacto.
 * `EndContact`:este evento es lanzado cuando dos objetos que estaban en contacto se apartan hasta finalizan su contacto.
-* `PreSolve`:este evento permite al programador sobre escribir el comportamiento natural de uno de lo objetos involucrados en la colisión, bien sea agregando nuevas características, modificando las actuales e incluso cancelando esta.
+* `PreSolve`:este evento permite al programador sobre escribir el comportamiento natural de uno de lo objetos involucrados en la colisión, bien sea agregando nuevas características, modificando las actuales o incluso cancelando esta.
 * `PostSolve`: este evento nos permite obtener información sobre una colisión, luego de que esta ha ocurrido, por ejemplo nos permite saber la cantidad de impulso, la posición y dirección de un objeto. Supongamos que debemos decidir si una flecha se que queda pegada de la diana luego de que esta colisiona, pero para ello es requerido que la flecha halla impactado con la punta, que el impulso si halla sido el suficiente y que el ángulo sea este dentro de un rango mínimo.
