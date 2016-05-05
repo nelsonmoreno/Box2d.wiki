@@ -1,7 +1,7 @@
 Bienvenido al wiki de box2d
 
 
-Esta wiki es un breve tutorial con varios ejemplos y demostraciones sobre el uso de Box2d en el modelamiento de sistemas físicos especialmente para juegos o simulaciones que requieren bajos niveles de precisión. En esta wiki puedes aprender conceptos básicos e instrucciones sobre el uso de el API de Box2d especialmente en JavaScript.
+Esta wiki es un breve tutorial con varios ejemplos y demostraciones sobre el uso de Box2d en el modelamiento de sistemas físicos, especialmente para juegos o simulaciones que requieren bajos niveles de precisión. En esta wiki puedes aprender conceptos básicos e instrucciones sobre el uso del API de Box2d especialmente en JavaScript.
 
 # Topicos
 
